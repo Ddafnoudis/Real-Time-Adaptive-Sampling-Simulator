@@ -1,2 +1,11 @@
-# Signal-to-Base-Deep-learning-QC
-Create an "Early Warning System" that analyzes raw electrical signals (fast5/Pod5) to predict if a sequencing run will fail or have low quality before the expensive 48-hour run finishes.
+# Real-Time Adaptive Sampling "Simulator"
+​
+## The Goal: 
+Use your C++ skills to simulate "Read Until." This is ONT’s flagship feature where the software tells the pore to eject a strand if it’s not the target DNA.
+
+## ​The Tech: 
+C++ for the logic, Python for the visualization.
+
+## ​The Task: 
+Write a script that reads a POD5 file in "chunks" (simulating a live stream). Use a simple RawHash or DTW (Dynamic Time Warping) algorithm in C++ to compare the incoming squiggle to a reference genome.
+
