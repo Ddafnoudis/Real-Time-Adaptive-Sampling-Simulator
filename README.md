@@ -20,5 +20,5 @@ To download the data, two scripts were used:
 * It utilize a python package (Selenium) that uses a chosen Browser to navigate throught the webpage and locate an element (file or link) of interest.
 * It then generates a txt file (urls.txt) where it stores the links from the Oxford Nanopote Technologies webpage.
 2) `download_data.sh`
-* Takes the links and download them
+* Downloads data based on the links given from *append_links.py* script.
 * Saves the respective data into the **subset_raw_data** folder.
