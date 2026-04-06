@@ -11,4 +11,14 @@ Write a script that reads a POD5 file in "chunks" (simulating a live stream). Us
 
 ## Data Used
 
-https://42basepairs.com/browse/s3/ont-open-data/modbase-validation_2024.10
+https://42basepairs.com/download/s3/ont-open-data/modbase-validation_2024.10/subset
+
+## Data download
+To download the data, two scripts were used:
+
+1) `append_links.py`
+* It utilize a python package (Selenium) that uses a chosen Browser to navigate throught the webpage and locate an element (file or link) of interest.
+* It then generates a txt file (urls.txt) where it stores the links from the Oxford Nanopote Technologies webpage.
+2) `download_data.sh`
+* Takes the links and download them
+* Saves the respective data into the **subset_raw_data** folder.
