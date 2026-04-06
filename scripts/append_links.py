@@ -16,14 +16,14 @@ BASE_URL = "https://42basepairs.com/download/s3/ont-open-data/modbase-validation
 
 def ont_pod5_weblinks():
     # Setup Chrome driver
-    driver = webdriver.Chrome()
+    driver = webdriver.Chrome() # type: ignore
     # Get the url
     driver.get(URL)
     # Request information
     title = driver.title
     print(f"More information:\n{title}", "\n\n")
 
-    # Wait for the table to load
+    # Wait to load
     wait = WebDriverWait(driver, 10)
 
     # Wait for tbody to have content
@@ -51,7 +51,7 @@ def ont_pod5_weblinks():
     # Iterate over the links of the elements(.pod5 links)
     for row in rows:
         # Get the row ID (which is the filename link)
-        row_id: any = row.get_attribute("id")
+        row_id = row.get_attribute("id")
         print(f"Row ids\n\n{row_id}")
 
         # Check if the files have the .pod5 file format
