@@ -1,15 +1,15 @@
-import os
 import subprocess
-from pathlib import Path
+from typing import Text 
 from scripts.append_links import ont_pod5_weblinks
 
 def main():
-
-    ont_pod5_weblinks()
-    
+    """
+    Wrapper script
+    """
+    # Save signal raw data (.pod5) in urls.txt file 
+    pod5_links: Text = ont_pod5_weblinks()
+    # Download data and save in subset_raw_data
     subprocess.call(['sh', 'scripts/download_data.sh'])
-
-
 
 if __name__=="__main__":
     main()
