@@ -1,6 +1,11 @@
+# Import the Selenium WebDriver module - this is the main module that controls the browser
 from selenium import webdriver
+# Import By - this module provides different ways to find elements on the page
+# Examples: By.ID, By.CLASS_NAME, By.CSS_SELECTOR, By.XPATH, By.TAG_NAME
 from selenium.webdriver.common.by import By
+# Import WebDriverWait - this creates a "waiter" object that will pause execution
 from selenium.webdriver.support.ui import WebDriverWait
+# Import expected_conditions -  pre-built conditions 
 from selenium.webdriver.support import expected_conditions as EC
 import time
 
