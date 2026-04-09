@@ -1,0 +1,15 @@
+URL_TXT_FILE: "urls.txt"
+SUBSET_DATA: "subset_raw_data"
+
+# Data
+5HMC_1: "subset_raw_data/5hmC_rep1.pod5"
+5HMC_2: "subset_raw_data/5hmC_rep2.pod5"
+5MC_1: "subset_raw_data/5mC_rep1.pod5"
+5MC_2: "subset_raw_data/5mC_rep2.pod5"
+6MA_1: "subset_raw_data/6mA_rep1.pod5"
+6MA_2: "subset_raw_data/6mA_rep2.pod5"
+CONTROL_1: "subset_raw_data/control_rep1.pod5"
+CONTROL_2: "subset_raw_data/control_rep2.pod5"
+
+
+
