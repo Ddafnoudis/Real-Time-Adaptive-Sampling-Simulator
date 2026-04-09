@@ -1,10 +1,9 @@
 import os
 import subprocess
 from typing import Text 
+from transf_yaml import parse_config
 from scripts.mean_current import read_pod5
 from scripts.append_links import ont_pod5_weblinks
-from transf_yaml import parse_config
-
 
 def main():
     """
