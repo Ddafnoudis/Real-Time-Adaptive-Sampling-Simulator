@@ -1,6 +1,6 @@
 import os
 import subprocess
-from typing import Text 
+from typing import Text, Dict
 from transf_yaml import parse_config
 from scripts.mean_current import read_pod5
 from scripts.append_links import ont_pod5_weblinks
@@ -44,11 +44,12 @@ def main():
         print(f"\nThe {url_txt_file} has the corresponding urls and the {subaset_data} has the data.\n")
     
     # Read pod5 and 
-    read_pod5(_5hmc_1= _5hmc_1, _5hmc_2=_5hmc_2,
+    name_signalpa_dict: Dict[str, float] = read_pod5(
+            _5hmc_1= _5hmc_1, _5hmc_2=_5hmc_2,
               _5mc_1=_5mc_1, _5mc_2=_5mc_2,
               _6ma_1=_6ma_1, _6ma_2=_6ma_2,
               control_1=control_1, control_2=control_2)
-    
+
 
 if __name__=="__main__":
     main()
