@@ -5,32 +5,35 @@ from typing import List, Dict
 
 
 def read_pod5(_5hmc_1, _5hmc_2, _5mc_1, _5mc_2,
-              _6ma_1, _6ma_2, control_1, control_2):
+              _6ma_1, _6ma_2, control_1, control_2)-> Dict[str, float]: # type: ignore
     """
-    Read pod5 files
+    Read pod5 files.
+    Store the mean singal in pico picoampere 
     """
     # Define Pod5 files in a list
     pod5_files: List = [_5hmc_1, _5hmc_2, _5mc_1, _5mc_2,_6ma_1, _6ma_2, control_1, control_2]
     # Define an empty Dict where pod5_name and mean_signal_pa will be stored
     name_signalpa_dict: Dict = {}
+
     # Iterate over the files
     for files in pod5_files:
+        # Define only the final path of the pod5 files
         pod5_names = Path(files).name
         # Open the file using pod5.Reader
         with p5.Reader(files) as reader:
             read = next(reader.reads())
-            # exit()
             # Get the full signal for the read, calibrated in pico amps
             signal_pa: np.ndarray = read.signal_pa
-            # print(signal_pa)
+            print(f"{pod5_names} signals: {signal_pa}")
+            # Get the mean signal of each pod5 file and append to alist
             mean_signal_pa: List[float] = np.mean(signal_pa).tolist() # type: ignore
             print(f"{files} --> Mean signal in picoamperes:\t{mean_signal_pa}\n")
             # Devided line
             print("-"*30)
+            # Append to the dictionary
             name_signalpa_dict[pod5_names]=mean_signal_pa
-    
+    # Print Output
     print(name_signalpa_dict)
-    
     
 
 if __name__ == "__main__":
