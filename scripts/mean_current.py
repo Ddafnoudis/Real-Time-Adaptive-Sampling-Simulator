@@ -1,11 +1,13 @@
 import pod5 as p5
 import numpy as np
 from pathlib import Path
-from typing import List, Dict
+from typing import List, Dict, Tuple
 
 
-def read_pod5(_5hmc_1, _5hmc_2, _5mc_1, _5mc_2,
-              _6ma_1, _6ma_2, control_1, control_2)-> Dict[str, float]: # type: ignore
+def read_pod5(_5hmc_1, _5hmc_2, 
+              _5mc_1, _5mc_2,
+              _6ma_1, _6ma_2,
+              control_1, control_2)-> Dict[str, float]:# type: ignore
     """
     Read pod5 files.
     Store the mean singal in pico picoampere 
@@ -13,7 +15,9 @@ def read_pod5(_5hmc_1, _5hmc_2, _5mc_1, _5mc_2,
     # Define Pod5 files in a list
     pod5_files: List = [_5hmc_1, _5hmc_2, _5mc_1, _5mc_2,_6ma_1, _6ma_2, control_1, control_2]
     # Define an empty Dict where pod5_name and mean_signal_pa will be stored
-    name_signalpa_dict: Dict = {}
+    name_mean_signalpa: Dict = {}
+    # Define an empty Dict where raw signal will be stored
+    raw_signal: Dict = {}
 
     # Iterate over the files
     for files in pod5_files:
@@ -24,17 +28,14 @@ def read_pod5(_5hmc_1, _5hmc_2, _5mc_1, _5mc_2,
             read = next(reader.reads())
             # Get the full signal for the read, calibrated in pico amps
             signal_pa: np.ndarray = read.signal_pa
-            print(f"{pod5_names} signals: {signal_pa}")
             # Get the mean signal of each pod5 file and append to alist
             mean_signal_pa: List[float] = np.mean(signal_pa).tolist() # type: ignore
-            print(f"{files} --> Mean signal in picoamperes:\t{mean_signal_pa}\n")
-            # Devided line
-            print("-"*30)
             # Append to the dictionary
-            name_signalpa_dict[pod5_names]=mean_signal_pa
-    # Print Output
-    print(name_signalpa_dict)
+            name_mean_signalpa[pod5_names]=mean_signal_pa
+            raw_signal[pod5_names]=signal_pa
     
+    return name_mean_signalpa, raw_signal # type: ignore
+
 
 if __name__ == "__main__":
     read_pod5() # type: ignore
