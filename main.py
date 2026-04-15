@@ -1,9 +1,7 @@
 import os
 import subprocess
-import pod5 as p5
-import numpy as np
 from typing import Text
-from transf_yaml import parse_config
+from scripts.transf_yaml import parse_config
 from scripts.mean_current import read_pod5
 from scripts.append_links import ont_pod5_weblinks
 
