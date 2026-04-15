@@ -19,5 +19,5 @@ fi
 # Convert file to Unix line endings
 dos2unix urls.txt
 
-# Prevent trimming/splitting on spaces and treat backslashes literally
+# Prevent trimming/splitting on spaces and treat backslashes
 while IFS= read -r url; do wget "$url" && mv *.pod5 subset_raw_data; done < urls.txt 
