@@ -44,7 +44,7 @@ def main():
         print(f"\nThe {url_txt_file} has the corresponding urls and the {subaset_data} has the data.\n")
     
     # Read pod5 files
-    mean_signals, raw_signals = read_pod5(
+    mean_signal_pa, signal_pa = read_pod5(
         _5hmc_1=_5hmc_1, 
         _5hmc_2=_5hmc_2,
         _5mc_1=_5mc_1, 
@@ -54,9 +54,6 @@ def main():
         control_1=control_1, 
         control_2=control_2
     )
-    # Print Output
-    print(f"\n\nMean signal values: \n{mean_signals}\n")
-    print(f"\n\nSignal values: \n{raw_signals}\n")
     
 
 if __name__=="__main__":
