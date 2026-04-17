@@ -1,3 +1,6 @@
+import os
+import tempfile
+import subprocess
 import pod5 as p5
 import numpy as np
 from pathlib import Path
@@ -28,12 +31,12 @@ def read_pod5(_5hmc_1, _5hmc_2,
             read = next(reader.reads())
             # Get the full signal for the read, calibrated in pico amps
             signal_pa: np.ndarray = read.signal_pa
+            data_str = " ".join(map(str, signal_pa)) + "\n"
             # Check the ionic current number (raw signal while sequence passing the pore)
             ionic_current_num: int = len(signal_pa)
             # Get the mean signal of each pod5 file and append to alist
             mean_signal_pa: List[float] = np.mean(signal_pa) # type: ignore
-            for pod5 in pod5_files:
-                print(f"{pod5}\nFirst 5 Raw signals: {signal_pa[:5]}\nTotal number of ionic current: {ionic_current_num}\nRaw signal Mean: {mean_signal_pa}\n")
+            print(f"{pod5_names}\nFirst 5 Raw signals: {signal_pa[:5]}\nTotal number of ionic current: {ionic_current_num}\nRaw signal Mean: {mean_signal_pa}\n")   
             # Append to the dictionary
             # name_mean_signalpa[pod5_names]=mean_signal_pa
             # raw_signal[pod5_names]=signal_pa
