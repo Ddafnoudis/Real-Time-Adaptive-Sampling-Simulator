@@ -10,14 +10,14 @@ def read_pod5(_5hmc_1, _5hmc_2,
               control_1, control_2)-> Dict[str, float]:# type: ignore
     """
     Read pod5 files.
-    Store the mean singal in pico picoampere 
+    Store the mean signal in pico picoampere 
     """
     # Define Pod5 files in a list
     pod5_files: List = [_5hmc_1, _5hmc_2, _5mc_1, _5mc_2,_6ma_1, _6ma_2, control_1, control_2]
-    # Define an empty Dict where pod5_name and mean_signal_pa will be stored
-    name_mean_signalpa: Dict = {}
-    # Define an empty Dict where raw signal will be stored
-    raw_signal: Dict = {}
+    # # Define an empty Dict where pod5_name and mean_signal_pa will be stored
+    # name_mean_signalpa: Dict = {}
+    # # Define an empty Dict where raw signal will be stored
+    # raw_signal: Dict = {}
 
     # Iterate over the files
     for files in pod5_files:
@@ -28,13 +28,17 @@ def read_pod5(_5hmc_1, _5hmc_2,
             read = next(reader.reads())
             # Get the full signal for the read, calibrated in pico amps
             signal_pa: np.ndarray = read.signal_pa
+            # Check the ionic current number (raw signal while sequence passing the pore)
+            ionic_current_num: int = len(signal_pa)
             # Get the mean signal of each pod5 file and append to alist
-            mean_signal_pa: List[float] = np.mean(signal_pa).tolist() # type: ignore
+            mean_signal_pa: List[float] = np.mean(signal_pa) # type: ignore
+            for pod5 in pod5_files:
+                print(f"{pod5}\nFirst 5 Raw signals: {signal_pa[:5]}\nTotal number of ionic current: {ionic_current_num}\nRaw signal Mean: {mean_signal_pa}\n")
             # Append to the dictionary
-            name_mean_signalpa[pod5_names]=mean_signal_pa
-            raw_signal[pod5_names]=signal_pa
+            # name_mean_signalpa[pod5_names]=mean_signal_pa
+            # raw_signal[pod5_names]=signal_pa
     
-    return name_mean_signalpa, raw_signal # type: ignore
+    return signal_pa, mean_signal_pa # type: ignore
 
 
 if __name__ == "__main__":
