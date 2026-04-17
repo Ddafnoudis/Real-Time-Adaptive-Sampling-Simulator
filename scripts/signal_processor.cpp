@@ -5,8 +5,7 @@
 // Math functions
 #include <numeric>
 
+#include <sstream>
+
 // Avoid writing std:: before everything
 using namespace std;
-
-//int main{}
-
