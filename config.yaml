@@ -11,5 +11,8 @@ SUBSET_DATA: "subset_raw_data"
 CONTROL_1: "subset_raw_data/control_rep1.pod5"
 CONTROL_2: "subset_raw_data/control_rep2.pod5"
 
+# C++ script
+SIGNAL_PROCESSOR: "script/signal_processor.cpp"
+
 
 
