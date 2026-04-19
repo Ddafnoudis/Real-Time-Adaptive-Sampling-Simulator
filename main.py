@@ -23,6 +23,7 @@ def main():
     control_1: str =config["CONTROL_1"]
     control_2: str =config["CONTROL_2"]
     signal_processor: str = config["SIGNAL_PROCESSOR"]
+    chunk: int = config["CHUNK"] # type: ignore
         
     # Get the size of the urls.txt file
     urls_txt_size = os.path.getsize(url_txt_file)
@@ -54,6 +55,7 @@ def main():
         _6ma_2=_6ma_2, 
         control_1=control_1, 
         control_2=control_2,
+        chunk=chunk
     )
     
 
