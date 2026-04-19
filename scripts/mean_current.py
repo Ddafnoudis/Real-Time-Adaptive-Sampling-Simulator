@@ -4,13 +4,15 @@ import subprocess
 import pod5 as p5
 import numpy as np
 from pathlib import Path
+# from signal_processor import 
 from typing import List, Dict, Tuple
 
 
 def read_pod5(_5hmc_1, _5hmc_2, 
               _5mc_1, _5mc_2,
               _6ma_1, _6ma_2,
-              control_1, control_2)-> Dict[str, float]:# type: ignore
+              control_1, control_2,
+              chunk)-> Dict[str, float]:# type: ignore
     """
     Read pod5 files.
     Store the mean signal in pico picoampere 
@@ -31,7 +33,7 @@ def read_pod5(_5hmc_1, _5hmc_2,
             read = next(reader.reads())
             # Get the full signal for the read, calibrated in pico amps
             signal_pa: np.ndarray = read.signal_pa
-            data_str = " ".join(map(str, signal_pa)) + "\n"
+            # data_str = " ".join(map(str, signal_pa)) + "\n"
             # Check the ionic current number (raw signal while sequence passing the pore)
             ionic_current_num: int = len(signal_pa)
             # Get the mean signal of each pod5 file and append to alist
@@ -40,7 +42,14 @@ def read_pod5(_5hmc_1, _5hmc_2,
             # Append to the dictionary
             # name_mean_signalpa[pod5_names]=mean_signal_pa
             # raw_signal[pod5_names]=signal_pa
-    
+
+            # Split the full signal array into chunks
+            for i in range(0, len(signal_pa), chunk):
+                proc_chunk=signal_pa[i:i + chunk]
+                # print(proc_chunk);exit()
+
+            yield {pod5_names: chunk} # type: ignore
+
     return signal_pa, mean_signal_pa # type: ignore
 
 
