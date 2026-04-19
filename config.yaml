@@ -14,5 +14,8 @@ CONTROL_2: "subset_raw_data/control_rep2.pod5"
 # C++ script
 SIGNAL_PROCESSOR: "script/signal_processor.cpp"
 
+# Chunk number
+CHUNK: 200
+
 
 
