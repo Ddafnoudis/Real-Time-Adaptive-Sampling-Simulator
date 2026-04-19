@@ -22,6 +22,7 @@ def parse_config(fname="config.yaml")-> Dict[str, str]:
     config["CONTROL_1"]=Path(config["CONTROL_1"])# type: ignore
     config["CONTROL_2"]=Path(config["CONTROL_2"])# type: ignore
     config["SIGNAL_PROCESSOR"]=Path(config["SIGNAL_PROCESSOR"])# type: ignore
+    config["CHUNK"]=int(config["CHUNK"])# type: ignore
 
     return config # type: ignore
 
