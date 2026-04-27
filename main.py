@@ -1,5 +1,6 @@
 import os
 import subprocess
+import signal_processor # type: ignore
 from typing import Text
 from scripts.transf_yaml import parse_config
 from scripts.mean_current import read_pod5
@@ -46,7 +47,7 @@ def main():
         print(f"\nThe {url_txt_file} has the corresponding urls and the {subaset_data} has the data.\n")
    
     # Read pod5 files
-    mean_signal_pa, signal_pa = read_pod5(
+    chunk_gen = read_pod5(
         _5hmc_1=_5hmc_1, 
         _5hmc_2=_5hmc_2,
         _5mc_1=_5mc_1, 
@@ -57,7 +58,6 @@ def main():
         control_2=control_2,
         chunk=chunk
     )
-    
 
 if __name__=="__main__":
     main()
