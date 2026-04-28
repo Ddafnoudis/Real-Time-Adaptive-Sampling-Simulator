@@ -1,9 +1,9 @@
 import os
 import subprocess
-import signal_processor # type: ignore
+# import signal_processor # type: ignore
 from typing import Text
-from scripts.transf_yaml import parse_config
 from scripts.mean_current import read_pod5
+from scripts.transf_yaml import parse_config
 from scripts.append_links import ont_pod5_weblinks
 
 def main():
@@ -58,6 +58,7 @@ def main():
         control_2=control_2,
         chunk=chunk
     )
+
 
 if __name__=="__main__":
     main()
