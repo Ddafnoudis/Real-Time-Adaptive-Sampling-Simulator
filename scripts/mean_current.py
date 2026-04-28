@@ -4,6 +4,7 @@ import subprocess
 import pod5 as p5
 import numpy as np
 from pathlib import Path
+from subprocess import Popen, PIPE
 # from signal_processor import 
 from typing import List, Dict, Tuple
 
@@ -46,11 +47,9 @@ def read_pod5(_5hmc_1, _5hmc_2,
             # Split the full signal array into chunks
             for i in range(0, len(signal_pa), chunk):
                 proc_chunk=signal_pa[i:i + chunk]
-                # print(proc_chunk);exit()
+                print(proc_chunk)
 
-            yield {pod5_names: chunk} # type: ignore
-
-    return signal_pa, mean_signal_pa # type: ignore
+            yield {pod5_names: proc_chunk} # type: ignore
 
 
 if __name__ == "__main__":
