@@ -1,18 +1,31 @@
-// py size instead of an integet
-#define PY_SSIZE_T_CLEAN
-// Define the standard header file to be compatible with Python
-#include <Python.h>
-
-
-// Print to console
 #include <iostream>
-// Hold the signal data
 #include <vector>
-// Math functions
+#include <string>
+#include <iterator>
 #include <numeric>
 
-#include <sstream>
-
-// Avoid writing std:: before everything
 using namespace std;
 
+/*Automatically read a list of numbers from an input source
+and store them in a C++ container for processing*/ 
+
+/*Data container: std::vector<double>.
+Define a vector that can automatically expand as more data are added
+double: Refers to the float64 for high accuracy.
+signal_chunk: Name given to the specific vector
+ */
+
+ /*std::cin = standard input stream
+ */
+
+// Define the main function that will return an integet int main(){}
+int main() {
+    // Read all incoming signal data into a vector
+    // This reads doubles until the Python pipe is closed (EOF)
+    std::vector<double> signal_chunk{std::istream_iterator<double>(std::cin),
+    std::istream_iterator<double>()};
+
+    if (signal_chunk.empty()){
+        return 0;
+    }
+}
