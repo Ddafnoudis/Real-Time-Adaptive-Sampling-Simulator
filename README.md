@@ -24,6 +24,7 @@ To download the data, two scripts were used:
 * Saves the respective data into the **subset_raw_data** folder.
 
 ## Read pod5 files
-Calculating the mean current for the open pore and DNA translocation in Oxford Nanopore Technology (ONT) is essential for accurately detecting and identifying
-the molecules passing through the nanopore. 
-This measurement helps distinguish between the baseline current and the current changes caused by the presence of DNA, allowing for effective sequencing and analysis
+Calculating the mean current for the open pore and DNA translocation in Oxford Nanopore Technology (ONT) is essential for accurately detecting and identifying the molecules passing through the nanopore. 
+This measurement helps distinguish between the baseline current and the current changes caused by the presence of DNA, allowing for effective sequencing and analysis.
+
+
