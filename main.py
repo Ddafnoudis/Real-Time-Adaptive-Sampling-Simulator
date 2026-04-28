@@ -47,7 +47,7 @@ def main():
         print(f"\nThe {url_txt_file} has the corresponding urls and the {subaset_data} has the data.\n")
    
     # Read pod5 files
-    chunk_gen = read_pod5(
+    chunk_gen, total_avg = read_pod5(
         _5hmc_1=_5hmc_1, 
         _5hmc_2=_5hmc_2,
         _5mc_1=_5mc_1, 
