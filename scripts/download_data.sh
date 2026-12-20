@@ -17,7 +17,7 @@ if [ ! -d "$RAW_DATA" ]; then
 fi
 
 # Convert file to Unix line endings
-dos2unix urls.txt
+dos2unix $RAW_DATA/urls.txt
 
 # Prevent trimming/splitting on spaces and treat backslashes
-while IFS= read -r url; do wget "$url" && mv *.pod5 subset_raw_data; done < urls.txt 
+while IFS= read -r url; do wget "$url" -P subset_raw_data; done < subset_raw_data/urls.txt
