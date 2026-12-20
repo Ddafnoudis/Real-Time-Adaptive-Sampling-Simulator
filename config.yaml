@@ -1,4 +1,4 @@
-URL_TXT_FILE: "urls.txt"
+URL_TXT_FILE: "subset_raw_data/urls.txt"
 SUBSET_DATA: "subset_raw_data"
 
 # Data
@@ -12,10 +12,10 @@ CONTROL_1: "subset_raw_data/control_rep1.pod5"
 CONTROL_2: "subset_raw_data/control_rep2.pod5"
 
 # C++ script
-SIGNAL_PROCESSOR: "script/signal_processor.cpp"
+SIGNAL_PROCESSOR: "bin/signal_processor"
 
 # Chunk number
-CHUNK: 200
+CHUNK: 500
 
 
 
