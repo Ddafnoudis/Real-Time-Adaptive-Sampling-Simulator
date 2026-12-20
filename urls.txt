@@ -1,8 +1,0 @@
-https://42basepairs.com/download/s3/ont-open-data/modbase-validation_2024.10/subset/5hmC_rep1.pod5
-https://42basepairs.com/download/s3/ont-open-data/modbase-validation_2024.10/subset/5hmC_rep2.pod5
-https://42basepairs.com/download/s3/ont-open-data/modbase-validation_2024.10/subset/5mC_rep1.pod5
-https://42basepairs.com/download/s3/ont-open-data/modbase-validation_2024.10/subset/5mC_rep2.pod5
-https://42basepairs.com/download/s3/ont-open-data/modbase-validation_2024.10/subset/6mA_rep1.pod5
-https://42basepairs.com/download/s3/ont-open-data/modbase-validation_2024.10/subset/6mA_rep2.pod5
-https://42basepairs.com/download/s3/ont-open-data/modbase-validation_2024.10/subset/control_rep1.pod5
-https://42basepairs.com/download/s3/ont-open-data/modbase-validation_2024.10/subset/control_rep2.pod5
