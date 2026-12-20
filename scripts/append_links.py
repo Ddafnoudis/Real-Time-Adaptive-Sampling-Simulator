@@ -67,7 +67,7 @@ def ont_pod5_weblinks():
             print(f"  Download URL: {download_url}")
 
     # Save URLs to urls.txt file
-    with open('urls.txt', 'w') as f:
+    with open('subset_raw_data/urls.txt', 'w') as f:
         for download_url in pod5_urls:
             # One line for each link
             f.write(download_url + '\n')

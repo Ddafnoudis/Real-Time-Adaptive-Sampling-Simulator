@@ -20,11 +20,10 @@ def read_pod5(_5hmc_1, _5hmc_2,
     """
     # Define Pod5 files in a list
     pod5_files: List = [_5hmc_1, _5hmc_2, _5mc_1, _5mc_2,_6ma_1, _6ma_2, control_1, control_2]
-    # # Define an empty Dict where pod5_name and mean_signal_pa will be stored
-    # name_mean_signalpa: Dict = {}
-    # # Define an empty Dict where raw signal will be stored
-    # raw_signal: Dict = {}
-    mean_signal_pa_list = []
+    # Define an empty Dict where pod5_name and mean_signal_pa will be stored
+    name_mean_signalpa: Dict[str, float] = {}
+    # Define an empty List where the mean signal of each pod5 file will be stored
+    mean_signal_pa_list: List[float] = []
 
     # Iterate over the files
     for files in pod5_files:
@@ -35,33 +34,22 @@ def read_pod5(_5hmc_1, _5hmc_2,
             read = next(reader.reads())
             # Get the full signal for the read, calibrated in pico amps
             signal_pa: np.ndarray = read.signal_pa
-            # print(f"Signal Pa{signal_pa}")
-            # data_str = " ".join(map(str, signal_pa)) + "\n"
             # Check the ionic current number (raw signal while sequence passing the pore)
             ionic_current_num: int = len(signal_pa)
-            # Get the mean signal of each pod5 file and append to a list
-            mean_signal_pa: List[float] = np.mean(signal_pa) # type: ignore
-            mean_signal_pa_list.append(float(mean_signal_pa)) #type: ignore
-            # print(mean_signal_pa_list)
-            # Calculate the optimized threshold
-    optimized_threshold = sum(mean_signal for mean_signal in mean_signal_pa_list) / len(pod5_files)
-    print(optimized_threshold);exit()        
+            # Get the mean signal of each pod5 file
+            mean_signal_pa: float = float(np.mean(signal_pa))
+            # Append the mean signal of this pod5 file to the list
+            mean_signal_pa_list.append(mean_signal_pa)
+            # Store the mean signal in the Dict (pod5 name -> mean signal in pA)
+            name_mean_signalpa[pod5_names] = mean_signal_pa
+            # print(f"{pod5_names}\nIonic current number: {ionic_current_num}\nMean: {mean_signal_pa:.2f} pA")
 
+    # Calculate the optimized threshold (average of all the mean signals)
+    optimized_threshold = sum(mean_signal for mean_signal in mean_signal_pa_list) / len(mean_signal_pa_list)
+    print(f"Optimized threshold: {optimized_threshold:.2f} pA")
 
-    # print(opt_threshold)
-    # exit()    
-            # print(f"{pod5_names}\nFirst 5 Raw signals: {signal_pa[:5]}\nTotal number of ionic current: {ionic_current_num}\nRaw signal Mean: {mean_signal_pa}\n")   
-            # Append to the dictionary
-            # name_mean_signalpa[pod5_names]=mean_signal_pa
-            # raw_signal[pod5_names]=signal_pa
-    
-            # # Split the full signal array into chunks
-            # for i in range(0, len(signal_pa), chunk):
-            #     proc_chunk=signal_pa[i:i + chunk]
-            #     # print(proc_chunk)
-
-            # yield {pod5_names: proc_chunk} # type: ignore
-    return mean_signal_pa # type: ignore
+    # Return the dictionary with the mean signal of each pod5 file
+    return name_mean_signalpa
 
 
 if __name__ == "__main__":
