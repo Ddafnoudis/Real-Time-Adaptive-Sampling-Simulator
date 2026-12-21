@@ -3,6 +3,9 @@
 A teaching-scale simulation of Oxford Nanopore Technologies' Read Until feature: the software receives raw nanopore signal (squiggle) in chunks, compares each chunk against a reference squiggle with Dynamic Time Warping (DTW) in C++, and decides per chunk whether the molecule should be KEPT (target-like) or EJECTED (non-target).
 
 ## How it works
+
+**Workflow**:
+
 ```
 42basepairs.com  ──Selenium──▶  subset_raw_data/urls.txt
                                      │
@@ -59,14 +62,21 @@ conda activate nanopore
 1. **Build the C++ binary**. 
 > Note: Require the /bin folder to be created already
 
+If the bin folder is not created run the following command
+
+```bash
+mkdir -p bin
 ```
+
+```bash
 g++ -O2 -std=c++17 -o bin/signal_processor scripts/signal_processor.cpp
 ```
 
 2. **Download data and compute mean currents**.
 
 Execute the command below to download the .pod5 files and compute the optimized threshold plus the mean signal.
-```
+
+```bash
 python main.py
 ```
 
@@ -74,9 +84,10 @@ python main.py
 
 Run as a module from the repository root:
 
-```
+```bash
 python -m scripts.streaming --threshold <float_number>
 ```
+
 e.g float_number = 0.65.
 
 ## Data Used
