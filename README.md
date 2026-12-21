@@ -31,23 +31,24 @@ A teaching-scale simulation of Oxford Nanopore Technologies' Read Until feature:
 #### 1. Clone and enter the reporository
 
 Clone the repository url in the terminal and navigate to the folder
-`
+```
 git clone <https://github.com/Ddafnoudis/Real-Time-Adaptive-Sampling-Simulator.git>
 
 cd Real-Time-Adaptive-Sampling-Simulator
-`
+```
+
 #### 2. Create the env (conda)
 
 Execute the following commands using the terminal.
 
-`
+```
 conda env create -f env.yml
-`
+```
 Activate the environment when is created
 
-`
+```
 conda activate nanopore
-`
+```
 
 
 ### Commands workflow and execution
@@ -55,24 +56,25 @@ conda activate nanopore
 1. Build the C++ binary. 
 > Note: Require the /bin folder to be created already
 
-`
+```
 g++ -O2 -std=c++17 -o bin/signal_processor scripts/signal_processor.cpp
-`
+```
 
 2. Download data and compute mean currents
 
 Execute the command below to download the .pod5 files and compute the optimized threshold plus the mean signal.
-`
+```
 python main.py
-`
+```
 
 3. Run the Read Until simulation
 
 Run as a module from the repository root:
 
-`
-python -m scripts.streaming --threshold <float_number>` e.g float_number = 0.65.
-
+```
+python -m scripts.streaming --threshold <float_number>
+```
+e.g float_number = 0.65.
 
 ## Data Used
 
