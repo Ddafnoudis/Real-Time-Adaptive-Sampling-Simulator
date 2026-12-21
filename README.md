@@ -85,7 +85,7 @@ python main.py
 Run as a module from the repository root:
 
 ```bash
-python -m scripts.streaming --threshold <float_number>
+python -m scripts.streaming --threshold 0.65 --chunk-size 500 --max-reads 20
 ```
 
 e.g float_number = 0.65.
