@@ -3,17 +3,22 @@
 A teaching-scale simulation of Oxford Nanopore Technologies' Read Until feature: the software receives raw nanopore signal (squiggle) in chunks, compares each chunk against a reference squiggle with Dynamic Time Warping (DTW) in C++, and decides per chunk whether the molecule should be KEPT (target-like) or EJECTED (non-target).
 
 ## How it works
-
-```mermaid
-flowchart TD
-    A["42basepairs.com"] -->|Selenium| B["subset_raw_data/urls.txt"]
-    B -->|wget (download_data.sh)| C["subset_raw_data/*.pod5<br/>(8 files)"]
-    C -->|main.py → read_pod5()<br/>(pod5 + numpy)| D["Mean signal per POD5 file (pA)"]
-    D -->|streaming.py → subprocess pipe| E["Signal chunks<br/>(500 pA samples per line)"]
-    E --> F["bin/signal_processor<br/>(C++ DTW logic)"]
-    F --> G["mean=… dtw=… decision=KEEP|EJECT"]
 ```
-
+42basepairs.com  ──Selenium──▶  subset_raw_data/urls.txt
+                                     │
+                                     ▼  wget (download_data.sh)
+                        subset_raw_data/*.pod5  (8 files)
+                                     │
+                                     ▼  main.py  → read_pod5() (pod5 + numpy)
+                     mean signal per POD5 file (pA)
+                                     │
+                                     ▼  streaming.py  → subprocess pipe
+                    signal chunks (500 pA samples per line)
+                                     │
+                                     ▼
+                       bin/signal_processor  (C++ DTW logic)
+                     "mean=… dtw=… decision=KEEP|EJECT"
+```
 
 ## Installation and system requirements
 
