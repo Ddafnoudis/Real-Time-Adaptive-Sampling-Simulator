@@ -16,7 +16,7 @@ def parse_config(fname: str = "config.yaml") -> Dict[str, object]:
     with open(fname) as stream:
         config = yaml.safe_load(stream)
     # Convert path strings to pathlib.Path
-    for key in ("URL_TXT_FILE", "SUBSET_DATA", "BIN", "5HMC_1", "5HMC_2", "5MC_1",
+    for key in ("URL_TXT_FILE", "SUBSET_DATA", "5HMC_1", "5HMC_2", "5MC_1",
                 "5MC_2", "6MA_1", "6MA_2", "CONTROL_1", "CONTROL_2",
                 "SIGNAL_PROCESSOR"):
         config[key] = Path(config[key])
