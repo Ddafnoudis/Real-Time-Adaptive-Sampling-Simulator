@@ -1,12 +1,8 @@
-import os
-import tempfile
-import subprocess
 import pod5 as p5
 import numpy as np
 from pathlib import Path
-from subprocess import Popen, PIPE
 # from signal_processor import 
-from typing import List, Dict, Tuple
+from typing import List, Dict
 
 
 def read_pod5(_5hmc_1, _5hmc_2, 
