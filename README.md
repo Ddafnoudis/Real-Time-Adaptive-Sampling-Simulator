@@ -1,30 +1,84 @@
 # Real-Time Adaptive Sampling "Simulator"
 ​
-## The Goal: 
-Use your C++ skills to simulate "Read Until." This is ONT’s flagship feature where the software tells the pore to eject a strand if it’s not the target DNA.
+A teaching-scale simulation of Oxford Nanopore Technologies' Read Until feature: the software receives raw nanopore signal (squiggle) in chunks, compares each chunk against a reference squiggle with Dynamic Time Warping (DTW) in C++, and decides per chunk whether the molecule should be KEPT (target-like) or EJECTED (non-target).
 
-## ​The Tech: 
-C++ for the logic, Python for the visualization.
+## How it works
 
-## ​The Task: 
-Write a script that reads a POD5 file in "chunks" (simulating a live stream). Use a simple RawHash or DTW (Dynamic Time Warping) algorithm in C++ to compare the incoming squiggle to a reference genome.
+42basepairs.com  ──Selenium──▶  subset_raw_data/urls.txt
+                                     │
+                                     ▼  wget (download_data.sh)
+                        subset_raw_data/*.pod5  (8 files)
+                                     │
+                                     ▼  main.py  → read_pod5() (pod5 + numpy)
+                     mean signal per POD5 file (pA)
+                                     │
+                                     ▼  streaming.py  → subprocess pipe
+                    signal chunks (500 pA samples per line)
+                                     │
+                                     ▼
+                       bin/signal_processor  (C++ DTW logic)
+                     "mean=… dtw=… decision=KEEP|EJECT"
+
+
+## Installation and system requirements
+
+#### System requirements
+
+* g++ (C++17 support) for building the C++ binary
+* Google Chrome (used by Selenium in append_links.py)
+* wget, dos2unix (used by download_data.sh)
+
+#### 1. Clone and enter the reporository
+
+Clone the repository url in the terminal and navigate to the folder
+`
+git clone <https://github.com/Ddafnoudis/Real-Time-Adaptive-Sampling-Simulator.git>
+
+cd Real-Time-Adaptive-Sampling-Simulator
+`
+#### 2. Create the env (conda)
+
+Execute the following commands using the terminal.
+
+`
+conda env create -f env.yml
+`
+Activate the environment when is created
+
+`
+conda activate nanopore
+`
+
+
+### Commands workflow and execution
+
+1. Build the C++ binary. 
+> Note: Require the /bin folder to be created already
+
+`
+g++ -O2 -std=c++17 -o bin/signal_processor scripts/signal_processor.cpp
+`
+
+2. Download data and compute mean currents
+
+Execute the command below to download the .pod5 files and compute the optimized threshold plus the mean signal.
+`
+python main.py
+`
+
+3. Run the Read Until simulation
+
+Run as a module from the repository root:
+
+`
+python -m scripts.streaming --threshold <float_number>` e.g float_number = 0.65.
+
+
 
 ## Data Used
 
 https://42basepairs.com/download/s3/ont-open-data/modbase-validation_2024.10/subset
 
-## Data download
-To download the data, two scripts were used:
 
-1) `append_links.py`
-* It utilize a python package (Selenium) that uses a chosen Browser to navigate throught the webpage and locate an element (file or link) of interest.
-* It then generates a txt file (urls.txt) where it stores the links from the Oxford Nanopote Technologies webpage.
-2) `download_data.sh`
-* Downloads data based on the links given from *append_links.py* script.
-* Saves the respective data into the **subset_raw_data** folder.
-
-## Read pod5 files
-Calculating the mean current for the open pore and DNA translocation in Oxford Nanopore Technology (ONT) is essential for accurately detecting and identifying the molecules passing through the nanopore. 
-This measurement helps distinguish between the baseline current and the current changes caused by the presence of DNA, allowing for effective sequencing and analysis.
 
 
